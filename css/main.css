@@ -1129,6 +1129,12 @@ td.gutter {
   margin-bottom: 24px;
 }
 
+.page-contribution .row > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .edit-page-link {
   min-height: 44px;
   font-size: 1.4rem;

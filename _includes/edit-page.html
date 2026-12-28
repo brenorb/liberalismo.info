@@ -1,4 +1,5 @@
-{%- if site.repository_url and page.path and page.edit_page != false -%}
+{%- if site.repository_url and page.path -%}
+{%- if page.edit_page != false or page.report_page != false -%}
 {%- assign edit_branch = site.repository_branch | default: 'main' | url_encode -%}
 {%- capture edit_source_path -%}
   {%- assign source_parts = page.path | split: '/' -%}
@@ -11,8 +12,23 @@
 <div class="container page-contribution">
   <div class="row">
     <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+      {% if page.edit_page != false %}
       <a class="term-chip edit-page-link" data-edit-page href="{{ edit_base | escape }}{{ edit_branch }}/{{ edit_source_path }}">Edit this page <span lang="pt-BR">(Edite esta página)</span></a>
+      {% endif %}
+      {% if page.report_page != false %}
+      {% assign report_base = site.repository_url | append: '/issues/new' | replace: '//issues/', '/issues/' %}
+      {% assign report_title = page.title | default: page.path | strip_html | strip_newlines | truncate: 140 | prepend: 'Page feedback — ' %}
+      {% capture report_body %}Page: {{ site.report_site_url | default: site.url }}{{ page.url | relative_url }}
+Source: `{{ page.path }}`
+
+## What needs attention?
+
+## Suggested change or supporting source
+{% endcapture %}
+      <a class="term-chip edit-page-link" data-report-page href="{{ report_base | escape }}?title={{ report_title | url_encode }}&amp;body={{ report_body | url_encode }}">Report an issue <span lang="pt-BR">(Relate um problema)</span></a>
+      {% endif %}
     </div>
   </div>
 </div>
+{%- endif -%}
 {%- endif -%}

@@ -16,7 +16,8 @@ description: "English-first collaborative library on liberalism with Portuguese 
 # baseurl should be an empty string
 #baseurl: ""
 
-# Public source used by the page-edit contribution link.
+# Public destinations for page reports and source edits.
+report_site_url: "https://liberalismo.info"
 repository_url: "https://github.com/brenorb/liberalismo.info"
 repository_branch: "main"
 

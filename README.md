@@ -70,3 +70,15 @@ The destination is configured with `repository_url` and `repository_branch` in
 values. Set `edit_page: false` in a page’s front matter to hide its button.
 
 Verify source destinations and path escaping with `./test/edit_page.sh`.
+
+## Report a page issue
+
+Select **Report an issue** on a page to open a GitHub issue with its title,
+public permalink and source path already filled in. Describe the problem,
+review the public details and submit on GitHub. No account token is embedded
+in the site. Browser search parameters and fragments stay out of the report.
+
+Set `report_site_url` to the public origin without a trailing slash and
+`repository_url` to the repository accepting issues. Set `report_page: false`
+in front matter to hide just the report link. Run `./test/edit_page.sh` to
+check both contribution links.
